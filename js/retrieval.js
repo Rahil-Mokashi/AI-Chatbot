@@ -66,7 +66,8 @@
             }
             if (to > from) found.push({ start: from, end: to });
         };
-        const boundary = /[.!?।]+["'”’)\]*_]*(?=\s)/g;
+        // The look-behind stops a long run such as "........" from being rescanned at every dot.
+        const boundary = /(?<![.!?।])[.!?।]+["'”’)\]*_]*(?=\s)/g;
         boundary.lastIndex = start;
         let from = start;
         let match;

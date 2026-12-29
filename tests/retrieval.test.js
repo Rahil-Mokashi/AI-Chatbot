@@ -63,6 +63,12 @@ test("passages are exact slices of the note and cover every sentence once", () =
     }
 });
 
+test("long runs of dots, spaces or letters do not hang the splitter", { timeout: 5000 }, () => {
+    for (const piece of [".", " ", "x", "a.", ". ", "#", "- ", "*"]) {
+        new NotesIndex([note(piece.repeat(100000) + "a")]);
+    }
+});
+
 test("abbreviations do not end a sentence", () => {
     const [passage] = splitPassages(note("Use a tree, e.g. a heap. Dr. Rao agrees."));
     assert.equal(passage.sentences.length, 2);
