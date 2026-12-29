@@ -3,91 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Chat Interface</title>
-    <link rel="stylesheet" href="chat.css">
+    <!-- The page may load its own files only. connect-src 'none' blocks sending data anywhere. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="description" content="Ask questions about your own notes and get exact quotes with their source. Notes stay in your browser.">
+    <title>ChatMate: ask your notes</title>
     <link rel="icon" type="image/jpeg" href="logo.jpg">
-
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="chat.css">
+    <script src="js/theme.js"></script>
+    <script defer src="js/store.js"></script>
+    <script defer src="js/retrieval.js"></script>
+    <script defer src="js/engine-notes.js"></script>
+    <script defer src="js/engine-device.js"></script>
+    <script defer src="js/explain.js"></script>
+    <script defer src="js/demo-notes.js"></script>
+    <script defer src="script.js"></script>
 </head>
 <body>
-    <div class="container">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="profile">
-                <div class="avatar">🙋🏻</div>
-                <div>
-                    <h2>User</h2>
-                    <span class="status">Online</span>
-                </div>
-            </div>
-            <a href="#" class="profile-settings">View Profile Settings</a>
-            <div class="recent-chats">
-                <h3>Recent Chats</h3>
-                <div class="chat-item">Welcome Chat<br><small>Just now</small></div>
-            </div>
-            <button class="new-chat">+ New Chat</button>
-        </aside>
+    <svg hidden aria-hidden="true">
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 1-4L16 5l3 3L8 19l-4 1ZM14 7l3 3"/></symbol>
+        <symbol id="i-bin" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+        <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/></symbol>
+        <symbol id="i-notes" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5"/></symbol>
+        <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></symbol>
+        <symbol id="i-why" viewBox="0 0 24 24"><path d="M4 6h15M4 12h10M4 18h6"/></symbol>
+    </svg>
 
-        <!-- Chat Section -->
-        <main class="chat-section">
+    <div class="container">
+        <aside class="sidebar" id="sidebar" aria-label="Chats">
+            <div class="brand">
+                <a href="index.html"><img src="logo.jpg" alt="" width="36" height="36">ChatMate</a>
+                <button type="button" class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close chat list"><svg><use href="#i-close"/></svg></button>
+            </div>
+            <button type="button" class="new-chat" id="newChat"><svg><use href="#i-plus"/></svg>New chat</button>
+            <label class="search">
+                <svg><use href="#i-search"/></svg>
+                <span class="sr-only">Search chats</span>
+                <input type="search" id="chatSearch" placeholder="Search chats" autocomplete="off">
+            </label>
+            <div class="recent-chats">
+                <h2>Recent chats</h2>
+                <ul id="chatList"></ul>
+                <p class="quiet" id="noChats" hidden>No chat matches that search.</p>
+            </div>
+            <button type="button" class="profile" id="openSettings">
+                <span class="avatar" id="avatar" aria-hidden="true">U</span>
+                <span class="profile-text"><strong id="userName">User</strong><small>Profile and settings</small></span>
+                <svg><use href="#i-gear"/></svg>
+            </button>
+        </aside>
+        <div class="scrim" id="scrim" hidden></div>
+
+        <main class="chat-section" id="main">
             <header class="chat-header">
+                <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar" aria-label="Open chat list"><svg><use href="#i-menu"/></svg></button>
                 <div class="ai-info">
-                    <div class="ai-avatar">🤖</div>
-                    <div>
-                        <h2>ChatMate</h2>
-                        <span class="status">Online</span>
-                    </div>
+                    <h1 id="chatTitle">New chat</h1>
+                    <p class="mode" id="mode">Notes search, not AI</p>
                 </div>
+                <button type="button" class="notes-btn" id="openNotes"><svg><use href="#i-notes"/></svg>Notes <span class="count" id="noteCount">0</span></button>
             </header>
-            <div class="chat-box" id="chatBox">
-                <div class="message ai-message">
-                    <div class="ai-avatar">🤖</div>
-                    <p>Hello! I'm your AI assistant. How can I help you today?</p>
-                </div>
+            <div class="notice" id="notice" role="alert" hidden>
+                <p id="noticeText"></p>
+                <button type="button" class="icon-btn" id="noticeClose" aria-label="Dismiss message"><svg><use href="#i-close"/></svg></button>
             </div>
-            <div class="suggestions">
-                <button class="suggestion-btn">Tell me a joke</button>
-                <button class="suggestion-btn">Explain quantum physics</button>
-                <button class="suggestion-btn">Help me write an email</button>
-                <button class="suggestion-btn">Creative writing ideas</button>
-            </div>
-            <div class="input-box">
-                <input type="text" id="userInput" placeholder="Type your message here...">
-                <button class="send-btn" id="sendBtn">➤</button>
-            </div>
+            <section class="chat-box" id="chatBox" aria-label="Messages" tabindex="0"></section>
+            <div class="suggestions" id="suggestions" role="group" aria-label="Suggested questions"></div>
+            <form class="input-box" id="composer">
+                <label class="sr-only" for="userInput">Your question</label>
+                <textarea id="userInput" rows="1" maxlength="1000" placeholder="Ask about your notes"></textarea>
+                <button type="submit" class="send-btn" id="sendBtn" aria-label="Send"><svg><use id="sendIcon" href="#i-send"/></svg></button>
+            </form>
         </main>
     </div>
+    <div class="sr-only" id="announcer" aria-live="polite"></div>
 
-    <!-- Profile Modal -->
-    <div class="modal" id="profileModal">
-        <div class="modal-content">
-            <span class="close-btn" id="closeModal">&times;</span>
-            <div class="modal-header">
-                <div class="avatar large">🙋🏻</div>
-                <h2 id="profileName">User</h2>
-            </div>
-            <div class="modal-body">
-                <label for="nameInput">Change Name</label>
-                <input type="text" id="nameInput" placeholder="Enter your name">
-
-                <label for="themeSelect">Theme</label>
-                <select id="themeSelect">
-                    <option value="dark">Dark Mode</option>
-                    <option value="light">Light Mode</option>
-                </select>
-
-                <label for="languageSelect">Language</label>
-                <select id="languageSelect">
-                    <option>English</option>
-                    <option>Spanish</option>
-                    <option>French</option>
-                    <option>German</option>
-                </select>
-
-                <button id="saveBtn">Save Changes</button>
-            </div>
+    <!-- Notes -->
+    <dialog class="sheet" id="notesDialog" aria-labelledby="notesTitle">
+        <header class="sheet-head">
+            <h2 id="notesTitle">Your notes</h2>
+            <button type="button" class="icon-btn" data-close aria-label="Close notes"><svg><use href="#i-close"/></svg></button>
+        </header>
+        <div class="sheet-body">
+            <p class="quiet">Notes are saved in this browser and are never uploaded.</p>
+            <ul class="note-list" id="noteList"></ul>
+            <button type="button" class="soft-btn" id="loadSamples">Load sample notes</button>
+            <div class="form-errors" id="noteErrors" role="alert"></div>
+            <form class="note-form" id="noteForm">
+                <h3>Add a note</h3>
+                <label for="noteTitle">Title</label>
+                <input type="text" id="noteTitle" maxlength="80" placeholder="Unit 3: Paging" autocomplete="off">
+                <label for="noteText">Text</label>
+                <textarea id="noteText" rows="7" placeholder="Paste your notes here"></textarea>
+                <div class="row">
+                    <button type="submit" class="main-btn">Add note</button>
+                    <label class="soft-btn file-btn">Choose files<input type="file" id="noteFiles" accept=".txt,.md" multiple aria-describedby="fileHelp"></label>
+                </div>
+                <p class="quiet" id="fileHelp">.txt or .md, up to 200 KB each and 1 MB in total.</p>
+            </form>
         </div>
-    </div>
+    </dialog>
 
-    <script src="script.js"></script>
+    <!-- One note, opened from a citation -->
+    <dialog class="sheet" id="sourceDialog" aria-labelledby="sourceTitle">
+        <header class="sheet-head">
+            <h2 id="sourceTitle">Note</h2>
+            <button type="button" class="icon-btn" data-close aria-label="Close note"><svg><use href="#i-close"/></svg></button>
+        </header>
+        <div class="sheet-body note-text" id="sourceText" tabindex="0" role="region" aria-labelledby="sourceTitle"></div>
+    </dialog>
+
+    <!-- Why this answer? -->
+    <dialog class="sheet wide" id="whyDialog" aria-labelledby="whyTitle">
+        <header class="sheet-head">
+            <h2 id="whyTitle">Why this answer?</h2>
+            <button type="button" class="icon-btn" data-close aria-label="Close explanation"><svg><use href="#i-close"/></svg></button>
+        </header>
+        <div class="sheet-body" id="whyBody"></div>
+    </dialog>
+
+    <!-- Profile and settings -->
+    <dialog class="modal-content" id="profileModal" aria-labelledby="settingsTitle">
+        <header class="sheet-head">
+            <h2 id="settingsTitle">Profile and settings</h2>
+            <button type="button" class="icon-btn" data-close id="closeModal" aria-label="Close settings"><svg><use href="#i-close"/></svg></button>
+        </header>
+        <form class="modal-body" id="settingsForm">
+            <label for="nameInput">Name</label>
+            <input type="text" id="nameInput" maxlength="40" autocomplete="off">
+
+            <label for="themeSelect">Theme</label>
+            <select id="themeSelect">
+                <option value="dark">Dark mode</option>
+                <option value="light">Light mode</option>
+            </select>
+
+            <fieldset class="device">
+                <legend>On-device AI (optional)</legend>
+                <p>Chrome can run a model on this computer to phrase answers from the passages found in your notes. Your text stays on this device. It can be wrong, so the quotes are still shown.</p>
+                <p>Turning it on may start a large, one-time download. Chrome asks for 22 GB of free disk space, and either a graphics card with more than 4 GB of memory or 16 GB of RAM and 4 processor cores.</p>
+                <p class="device-state" id="deviceState" role="status"></p>
+                <progress id="deviceProgress" max="1" value="0" aria-label="Model download" hidden></progress>
+                <button type="button" class="soft-btn" id="deviceToggle" disabled aria-describedby="deviceState">Turn on on-device AI</button>
+
+                <label for="languageSelect">AI reply language</label>
+                <select id="languageSelect" disabled aria-describedby="languageHelp">
+                    <option value="en">English</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                </select>
+                <p class="quiet" id="languageHelp">Used only by on-device AI. Notes search quotes your notes as they are written.</p>
+            </fieldset>
+
+            <button type="submit" class="main-btn" id="saveBtn">Save changes</button>
+        </form>
+    </dialog>
+
+    <!-- Rename and delete questions -->
+    <dialog class="modal-content small" id="askDialog" aria-labelledby="askTitle">
+        <form class="modal-body" id="askForm">
+            <h2 id="askTitle"></h2>
+            <p id="askText"></p>
+            <input type="text" id="askInput" maxlength="80" aria-labelledby="askTitle" autocomplete="off">
+            <div class="row end">
+                <button type="button" class="soft-btn" data-close>Cancel</button>
+                <button type="submit" class="main-btn" id="askConfirm"></button>
+            </div>
+        </form>
+    </dialog>
 </body>
 </html>
