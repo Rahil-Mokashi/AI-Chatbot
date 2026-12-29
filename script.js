@@ -203,7 +203,7 @@
         if (message.engine === "device") {
             body.append(el("p", { className: "tag" }, "On-device AI, can be wrong"),
                 el("p", { className: "written" }, message.text),
-                el("p", { className: "lead" }, "Written from these passages:"));
+                el("p", { className: "lead" }, "The AI was given these passages. Check its answer against them:"));
         } else {
             body.append(el("p", { className: citations.length ? "lead" : "written" }, message.text));
         }
@@ -512,7 +512,7 @@
             if (leftOut.size) {
                 parts.push(el("section", { className: "compare" },
                     el("h3", {}, "What changed"),
-                    el("p", { role: "status" }, after.kind === "not-found" ? "Without it, your notes have no answer."
+                    el("p", { role: "status" }, after.kind === "not-found" ? "Without it, nothing in your notes matches well enough."
                         : changed ? "The answer now rests on different passages." : "The answer is the same without it."),
                     el("ul", { className: "left-out" }, ...[...leftOut].map(([id, name]) => el("li", {}, el("span", {}, `Left out: ${name}`), toggle(id, name, true)))),
                     el("button", { type: "button", className: "soft-btn", onclick: () => { leftOut.clear(); draw(); } }, "Reset"),

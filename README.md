@@ -1,6 +1,6 @@
 # ChatMate
 
-Ask questions about your own notes and get the exact sentences that answer them, with the source one click away.
+Ask questions about your own notes and get the exact sentences that match, with the source one click away.
 
 ChatMate is a static website: plain HTML, CSS and JavaScript, with no server, no account and no API key. Your notes and chats stay in your browser.
 
