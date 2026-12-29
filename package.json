@@ -1,0 +1,11 @@
+{
+  "name": "chatmate",
+  "private": true,
+  "description": "Ask your own notes and get quoted, cited answers. A static page with no server.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
