@@ -73,15 +73,10 @@
             window.location.href = "chat.html";
         });
 
-        // Forgot Password (dummy action)
+        // Forgot Password: there is no account system, so say that plainly
         forgotPassword.addEventListener("click", (e) => {
             e.preventDefault();
-            const email = document.getElementById("email").value.trim();
-            if (email) {
-                alert(`A password reset link has been sent to ${email}`);
-            } else {
-                alert("Please enter your email first!");
-            }
+            alert("This is a demo login. There are no accounts, so there is no password to reset and no email is sent.");
         });
     </script>
 </body>

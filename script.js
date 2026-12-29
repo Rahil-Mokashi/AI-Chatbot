@@ -8,12 +8,15 @@ function addMessage(content, sender = "user") {
     const messageDiv = document.createElement("div");
     messageDiv.classList.add("message", sender === "ai" ? "ai-message" : "user-message");
 
-    if (sender === "ai") {
-        messageDiv.innerHTML = `<div class="ai-avatar">🤖</div><p>${content}</p>`;
-    } else {
-        messageDiv.innerHTML = `<div class="avatar small">🙋🏻</div><p>${content}</p>`;
-    }
+    const avatar = document.createElement("div");
+    avatar.className = sender === "ai" ? "ai-avatar" : "avatar small";
+    avatar.textContent = sender === "ai" ? "🤖" : "🙋🏻";
 
+    // textContent, never innerHTML: a message is text, so markup in it must not run.
+    const text = document.createElement("p");
+    text.textContent = content;
+
+    messageDiv.append(avatar, text);
     chatBox.appendChild(messageDiv);
     chatBox.scrollTop = chatBox.scrollHeight; // Auto-scroll
 }
