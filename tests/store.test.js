@@ -120,3 +120,22 @@ test("settings: saved, and unknown values are ignored", () => {
     again.update({ name: " ", theme: "neon", language: "xx" });
     assert.deepEqual([again.name, again.theme, again.language], ["User", "light", "fr"]);
 });
+
+test("chats: damaged answer details are treated as unreadable, not shown", () => {
+    const citation = { number: 1, quotes: ["Zebra."] };
+    const damaged = [
+        { missing: "abc" },
+        { missing: [1] },
+        { question: "zebra", citations: [{ ...citation, quotes: [{}] }] },
+        { citations: [citation] }
+    ];
+    for (const extra of damaged) {
+        const storage = new FakeStorage();
+        const messages = [{ role: "bot", text: "hi", ...extra }];
+        storage.setItem("chatmate.chats", JSON.stringify({ version: 1, activeId: "a", chats: [{ id: "a", title: "t", messages }] }));
+        const problems = [];
+        const store = new ChatStore(storage, (p) => problems.push(p));
+        assert.deepEqual(problems, ["unreadable"]);
+        assert.equal(store.active.messages.length, 0);
+    }
+});

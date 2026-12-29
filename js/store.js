@@ -71,11 +71,16 @@
         }
     }
 
+    const isTextList = (value) => Array.isArray(value) && value.every((item) => typeof item === "string");
+
     function isMessage(message) {
         return isObject(message) && typeof message.text === "string" &&
             (message.role === "user" || message.role === "bot") &&
+            (message.missing === undefined || isTextList(message.missing)) &&
             (message.citations === undefined || (Array.isArray(message.citations) &&
-                message.citations.every((c) => isObject(c) && Array.isArray(c.quotes))));
+                message.citations.every((c) => isObject(c) && isTextList(c.quotes)) &&
+                // "Why this answer?" asks the question again, so a cited answer must keep it.
+                (message.citations.length === 0 || typeof message.question === "string")));
     }
 
     function isChat(chat) {
