@@ -3,64 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Chat Assistant - Home</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="description" content="ChatMate answers questions by quoting your own notes and showing the source. No account, no upload.">
+    <title>ChatMate: ask your own notes</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="home.css">
+    <script src="js/theme.js"></script>
 </head>
 <body>
-    <!-- Top Navbar -->
-    <header class="navbar">
-        <div class="logo">ChatMate</div>
-        <div class="nav-buttons">
-            <button id="loginBtn">Login</button>
-            <button id="signupBtn" class="signup-btn">Sign Up</button>
-        </div>
-    </header>
+    <div class="hero">
+        <header class="navbar">
+            <div class="logo"><img src="logo.jpg" alt="" width="40" height="40">ChatMate</div>
+            <nav class="nav-buttons" aria-label="Main">
+                <a href="login.html" id="loginBtn">Log in</a>
+                <a href="chat.html" id="guestBtn">Use as guest</a>
+            </nav>
+        </header>
 
-    <!-- Main Content -->
-    <div class="home-container">
-        <div class="icon">
-          <img src="logo.jpg">
-        </div>
-        <h1>ChatMate</h1>
-        <p>Your intelligent companion for conversations, questions, and creative assistance</p>
+        <main class="home-container">
+            <div class="pitch">
+                <h1>Ask your notes. See the exact lines that match.</h1>
+                <p>Paste your study notes and ask a question. ChatMate finds the sentences that match and quotes them, with the source one click away.</p>
+                <a href="login.html" id="startChatBtn" class="start-btn">Start chatting</a>
+                <p class="small">Free, no account, and nothing you add is uploaded.</p>
+            </div>
 
-        <div class="card">
-            <button class="glass-button">
-                ✨ <span>Smart Conversations</span>
-                <p>Engage in natural, intelligent discussions</p>
-            </button>
-            <button class="glass-button">
-                📚 <span>Knowledge Base</span>
-                <p>Get answers to your questions instantly</p>
-            </button>
-            <button class="glass-button">
-                🎨 <span>Creative Help</span>
-                <p>Assistance with writing and brainstorming</p>
-            </button>
-        </div>
-
-        <button id="startChatBtn" class="start-btn">Start Chatting</button>
+            <figure class="preview" aria-labelledby="previewCaption">
+                <div class="preview-chat">
+                    <p class="q">What happens on a page fault?</p>
+                    <p class="src"><span class="number">1</span>Operating systems, Paging</p>
+                    <p class="a"><mark>A page fault happens when a process touches a page that is not in physical memory.</mark></p>
+                </div>
+                <div class="preview-note">
+                    <p class="note-name"><span class="number">1</span>Operating systems</p>
+                    <p class="faded">The page table maps each page to a frame, so a process does not need one unbroken block of memory.</p>
+                    <p><mark>A page fault happens when a process touches a page that is not in physical memory.</mark> The operating system finds the page on disk, loads it into a free frame&hellip;</p>
+                </div>
+                <figcaption id="previewCaption">An answer from the sample notes, and the note it was quoted from.</figcaption>
+            </figure>
+        </main>
     </div>
 
-    <script>
-        const loginBtn = document.getElementById("loginBtn");
-        const signupBtn = document.getElementById("signupBtn");
-        const startChatBtn = document.getElementById("startChatBtn");
+    <section class="features" aria-labelledby="featuresTitle">
+        <h2 id="featuresTitle">Answers you can check</h2>
+        <div class="feature">
+            <h3>Quoted, not made up</h3>
+            <p>Notes search copies every answer word for word from your notes. If nothing matches, ChatMate says so and cites nothing.</p>
+        </div>
+        <div class="feature">
+            <h3>Ask why</h3>
+            <p>See which words led to each passage and how much each one counted. Then leave a passage out and watch what the answer rests on without it.</p>
+        </div>
+        <div class="feature">
+            <h3>Stays in your browser</h3>
+            <p>Notes and chats are saved on this device only. Clearing this site's data deletes them.</p>
+        </div>
+    </section>
 
-        // Redirect to login page
-        loginBtn.addEventListener("click", () => {
-            window.location.href = "login.html";
-        });
-
-        // Signup redirects to login page (can later change to signup page)
-        signupBtn.addEventListener("click", () => {
-            window.location.href = "login.html";
-        });
-
-        // Start chatting -> login page
-        startChatBtn.addEventListener("click", () => {
-            window.location.href = "login.html";
-        });
-    </script>
+    <section class="limits" aria-labelledby="limitsTitle">
+        <h2 id="limitsTitle">What it can't do</h2>
+        <p>ChatMate matches words, not meaning. It won't find a passage that uses a different word for the same thing, and it can't reason or summarise. On some computers, Chrome's on-device AI can be turned on to phrase answers from the same passages. That part can be wrong, and it is off unless you turn it on.</p>
+        <a class="main-btn" href="chat.html">Try it with sample notes</a>
+    </section>
 </body>
 </html>

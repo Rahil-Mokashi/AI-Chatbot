@@ -3,86 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <link rel="stylesheet" href="login.css">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="description" content="Demo login for ChatMate. No account is needed: continue as a guest.">
+    <title>ChatMate: demo login</title>
     <link rel="icon" type="image/jpeg" href="logo.jpg">
-
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="login.css">
+    <script src="js/theme.js"></script>
+    <script defer src="js/login.js"></script>
 </head>
 <body>
-    <div class="login-container">
+    <main class="login-container">
         <div class="login-box">
-            <h2>Welcome Back</h2>
-            <p>Login to continue to AI Chat</p>
+            <a class="home-link" href="index.html"><img src="logo.jpg" alt="ChatMate home" width="64" height="64"></a>
+            <h1>Welcome to ChatMate</h1>
+            <p>You don't need an account. Your chats and notes stay in this browser.</p>
 
-            <label for="email">Email</label>
-            <input type="email" id="email" placeholder="Enter your email">
+            <a class="main-btn guest-btn" href="chat.html" id="guestBtn">Continue as guest</a>
 
-            <label for="password">Password</label>
-            <input type="password" id="password" placeholder="Enter your password">
+            <div class="divider"><span>or try the demo login</span></div>
 
-            <div class="login-options">
-                <label>
-                    <input type="checkbox" id="rememberMe"> Remember Me
-                </label>
-                <a href="#" id="forgotPassword">Forgot Password?</a>
-            </div>
+            <!-- The fields have no name attribute, so a browser never submits them. -->
+            <form id="loginForm" novalidate>
+                <p class="demo-note" id="demoNote">This form is a demonstration. It creates no account and does not check, save or send the password, so don't type a real one.</p>
 
-            <button id="loginBtn" class="login-btn">Login</button>
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="you@example.com" autocomplete="off">
 
-            <div class="divider">OR</div>
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Anything you like" autocomplete="off" aria-describedby="demoNote">
 
-            <button id="googleBtn" class="google-btn">Login with Google</button>
+                <div class="login-options">
+                    <label><input type="checkbox" id="rememberMe"> Remember my email</label>
+                    <button type="button" id="forgotPassword">Forgot password?</button>
+                </div>
+
+                <p class="login-message" id="loginMessage" role="status"></p>
+
+                <button type="submit" id="loginBtn" class="soft-btn">Log in</button>
+                <button type="button" id="googleBtn" class="soft-btn">Log in with Google (simulated)</button>
+            </form>
         </div>
-    </div>
-
-    <script>
-        const loginBtn = document.getElementById("loginBtn");
-        const googleBtn = document.getElementById("googleBtn");
-        const rememberMe = document.getElementById("rememberMe");
-        const forgotPassword = document.getElementById("forgotPassword");
-
-        // Load saved email if Remember Me was used
-        document.addEventListener("DOMContentLoaded", () => {
-            const savedEmail = localStorage.getItem("savedEmail");
-            if (savedEmail) {
-                document.getElementById("email").value = savedEmail;
-                rememberMe.checked = true;
-            }
-        });
-
-        // Login Button
-        loginBtn.addEventListener("click", () => {
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value.trim();
-
-            if (email && password) {
-                if (rememberMe.checked) {
-                    localStorage.setItem("savedEmail", email);
-                } else {
-                    localStorage.removeItem("savedEmail");
-                }
-                window.location.href = "chat.html"; // Redirect after login
-            } else {
-                alert("Please enter both email and password!");
-            }
-        });
-
-        // Google Login Simulation
-        googleBtn.addEventListener("click", () => {
-            alert("Google login simulated!");
-            window.location.href = "chat.html";
-        });
-
-        // Forgot Password (dummy action)
-        forgotPassword.addEventListener("click", (e) => {
-            e.preventDefault();
-            const email = document.getElementById("email").value.trim();
-            if (email) {
-                alert(`A password reset link has been sent to ${email}`);
-            } else {
-                alert("Please enter your email first!");
-            }
-        });
-    </script>
+    </main>
 </body>
 </html>

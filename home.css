@@ -1,182 +1,58 @@
+.hero { background: linear-gradient(135deg, #6a11cb 0%, #1f62e0 100%); color: #fff; }
+.hero :focus-visible { outline-color: #fff; }
+.navbar, .home-container, .features, .limits { width: min(1120px, 100% - 40px); margin-inline: auto; }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
-}
+.navbar { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); padding: var(--s4) 0; }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; }
+.logo img { border-radius: 50%; }
+.nav-buttons { display: flex; gap: var(--s2); }
+.nav-buttons a { padding: 8px 14px; border-radius: var(--radius-small); color: #fff; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.nav-buttons a:hover { background: rgb(255 255 255 / 0.14); }
+#guestBtn { border: 1px solid rgb(255 255 255 / 0.6); }
 
-body {
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-  color: white;
-  text-align: center;
-}
+.home-container { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--s7); padding: 56px 0 96px; }
+.pitch h1 { font-size: clamp(33px, 4.4vw, 52px); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+.pitch p { margin-top: var(--s4); font-size: 18px; max-width: 44ch; }
+.start-btn { display: inline-block; margin-top: var(--s5); padding: 14px 32px; border-radius: 30px; background: #fff; color: #5a0fb0; font-size: 18px; font-weight: 600; text-decoration: none; }
+.start-btn:hover { background: #ece3fb; }
+.pitch .small { font-size: 15px; }
 
-/* Container */
-.container {
-  max-width: 500px;
-  padding: 20px;
-}
+/* The preview: an answer lying on top of the note it came from. */
+.preview { color: var(--ink); }
+.preview-chat, .preview-note { border-radius: 16px; box-shadow: 0 18px 40px rgb(20 5 60 / 0.35); }
+.preview-chat { position: relative; z-index: 1; margin-right: 44px; padding: var(--s5); background: var(--panel); }
+.preview-note { margin: -20px 0 0 44px; padding: 44px var(--s5) var(--s5); background: var(--page); font-size: 14px; }
+.q { width: fit-content; margin: 0 0 var(--s4) auto; padding: 8px 14px; border-radius: 14px 14px 4px 14px; background: var(--bubble); color: #fff; }
+.src, .note-name { display: flex; align-items: center; gap: var(--s2); font-size: 14px; font-weight: 500; }
+.src { color: var(--accent); }
+.a { margin: 6px 0 0 11px; padding-left: 25px; border-left: 2px solid var(--line); }
+.preview-note p + p { margin-top: var(--s2); }
+.faded { color: var(--muted); }
+.preview figcaption { margin: var(--s3) 0 0 44px; color: #fff; font-size: 14px; }
 
-/* Icon */
-.icon-wrapper {
-  margin-bottom: 15px;
-}
-.icon {
-  background: rgba(255, 255, 255, 0);
-  padding: 15px;
-  border-radius: 50%;
-  font-size: 2rem;
-  display: inline-block;
-}
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s5) var(--s6); padding: var(--s7) 0; }
+.features h2, .limits h2 { font-size: 30px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.features h2 { grid-column: 1 / -1; }
+.feature { padding-top: var(--s4); border-top: 2px solid var(--line); }
+.feature h3 { font-size: 19px; font-weight: 600; margin-bottom: var(--s2); }
+.feature p, .limits p { color: var(--muted); }
 
-/* Title */
-h1 {
-  font-size: 2.5rem;
-  margin-bottom: 10px;
-}
+.limits { padding-bottom: var(--s7); }
+.limits p { max-width: 68ch; margin: var(--s3) 0 var(--s5); }
 
-.subtitle {
-  font-size: 1rem;
-  opacity: 0.9;
-  margin-bottom: 30px;
+@media (max-width: 900px) {
+    .home-container { grid-template-columns: 1fr; gap: var(--s6); padding: 32px 0 56px; }
+    .preview { max-width: 560px; }
+    .features { grid-template-columns: 1fr; padding: 56px 0; }
 }
-
-/* Glass Buttons */
-.glass-button {
-  width: 100%;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 15px;
-  padding: 15px;
-  margin: 10px 0;
-  color: white;
-  text-align: left;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: transform 0.2s ease-in-out;
+@media (max-width: 520px) {
+    .navbar { flex-wrap: wrap; }
+    .nav-buttons { gap: 2px; }
+    .nav-buttons a { padding: 7px 10px; font-size: 14px; }
+    .logo { font-size: 18px; gap: 8px; }
+    .logo img { width: 34px; height: 34px; }
+    .preview-chat { margin-right: 16px; padding: 20px; }
+    .preview-note { margin-left: 16px; padding: 40px 20px 20px; }
+    .preview figcaption { margin-left: 16px; }
+    .pitch p { font-size: 17px; }
 }
-
-.glass-button span {
-  font-weight: bold;
-  margin-left: 5px;
-}
-
-.glass-button p {
-  font-size: 0.8rem;
-  opacity: 0.8;
-  margin-left: 25px;
-}
-
-.glass-button:hover {
-  transform: scale(1.05);
-}
-
-/* Start Button */
-.start-btn {
-  background: white;
-  color: #6a11cb;
-  border: none;
-  padding: 12px 30px;
-  border-radius: 30px;
-  font-weight: bold;
-  margin-top: 20px;
-  cursor: pointer;
-  font-size: 1rem;
-  transition: transform 0.2s ease-in-out;
-}
-
-.start-btn:hover {
-  transform: scale(1.1);
-}
-
-/*Responsive */
-@media (max-width: 600px) {
-  h1 {
-    font-size: 2rem;
-  }
-  .glass-button {
-    font-size: 0.9rem;
-  }
-}
-
-img {
-  width: 90px;
-  height: 90px;
-  border-radius: 50px;
-}
-
-/* Navbar */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 30px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    background: transparent;
-}
-
-.logo {
-    font-size: 20px;
-    font-weight: bold;
-    color: white;
-}
-
-.nav-buttons {
-    display: flex;
-    gap: 10px;
-}
-
-.nav-buttons button {
-    padding: 8px 16px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-#loginBtn {
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
-}
-
-#loginBtn:hover {
-    background: rgba(255, 255, 255, 0.4);
-}
-
-.signup-btn {
-    background: #ffffff;
-    color: #6a0dad;
-}
-
-.signup-btn:hover {
-    background: #e0d4f7;
-}
-
-/* Start Chat Button */
-.start-btn {
-    margin-top: 30px;
-    padding: 14px 30px;
-    font-size: 18px;
-    border: none;
-    border-radius: 30px;
-    background: white;
-    color: #6a0dad;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.start-btn:hover {
-    background: #e0d4f7;
-}
-
